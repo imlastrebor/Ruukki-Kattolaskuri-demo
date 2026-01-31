@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katon hinta-arvio minuutissa</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ruukki-red: #fc2516;
+      --ruukki-red-dark: #d22418;
+      --text: #333;
+      --light-grey: #f5f5f5;
+      --section-grey: #f3f3f3;
+      --border-grey: #e7e7e7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      color: var(--text);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ruukki-red); text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    h1 {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 40px;
+      line-height: 47px;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    p { margin: 0 0 15px; line-height: 1.5; font-size: 16px; }
+
+    /* Header */
+    .header { box-shadow: 0 1px 0 var(--border-grey); }
+    .bar {
+      width: 100%;
+      border-bottom: 1px solid var(--border-grey);
+    }
+    .bar--grey { background: var(--light-grey); }
+    .bar--white { background: #fff; }
+    .bar-inner {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      align-items: center;
+    }
+    .nav a {
+      color: #555;
+      font-size: 14px;
+      font-weight: 500;
+      padding-bottom: 10px;
+      border-bottom: 3px solid transparent;
+    }
+    .nav a.active { color: var(--ruukki-red); border-color: var(--ruukki-red); }
+    .main-nav a {
+      font-size: 17px;
+      font-weight: 700;
+      color: #444;
+      padding-bottom: 18px;
+    }
+    .logo-small img { height: 26px; }
+    .logo-main img { height: 38px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 420px;
+      border-bottom: 10px solid var(--ruukki-red);
+      overflow: hidden;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Content */
+    .section { padding: 50px 0 10px; }
+    .intro { max-width: 880px; }
+
+    /* Placeholder area */
+    .calc {
+      background: var(--section-grey);
+      padding: 50px 0 40px;
+      margin-top: 32px;
+    }
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 55px;
+      margin-bottom: 40px;
+    }
+    .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #b9b9b9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .dot.done { background: var(--ruukki-red); }
+    .placeholder-block {
+      margin: 0 auto 40px;
+      max-width: 760px;
+    }
+    .vfrc-chat-dialog__container{
+      max-height: 50vh;
+    }
+    .placeholder-block .chip {
+      display: inline-flex;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-grey);
+      font-weight: 700;
+      color: #555;
+      background: #fafafa;
+    }
+    .placeholder-block .hint { margin-top: 14px; color: #777; }
+    .note { text-align: left; font-size: 14px; color: #555; }
+
+    /* Footer */
+    .footer { margin-top: 60px; color: #fff; }
+    .footer-top {
+      background: var(--ruukki-red-dark);
+      padding: 45px 0 30px;
+    }
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .footer h3 {
+      margin: 0 0 16px;
+      font-family: 'Roboto Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .footer ul { list-style: none; padding: 0; margin: 0; }
+    .footer li { margin-bottom: 10px; }
+    .footer a { color: #fff; font-weight: 500; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid #fff;
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: transparent;
+    }
+    .footer-bottom {
+      background: #1f1f1f;
+      padding: 18px 0 12px;
+      border-bottom: 10px solid var(--ruukki-red);
+      font-size: 14px;
+    }
+    .footer-bottom .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+    }
+    .footer-bottom .meta a { color: #fff; }
+
+    @media (max-width: 900px) {
+      .bar-inner { flex-direction: column; gap: 10px; padding: 12px 0; }
+      .nav { flex-wrap: wrap; justify-content: center; }
+      .main-nav a { padding-bottom: 12px; }
+      .hero { height: 300px; }
+      .placeholder-block { width: calc(100% - 32px); }
+    }
+
+    /* Voiceflow embed override */
+    .vfrc-chat-dialog__container {
+      max-height: 50vh !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="bar bar--grey">
+      <div class="container bar-inner">
+        <ul class="nav">
+          <li><a class="active" href="#">Katot</a></li>
+          <li><a href="#">Seinä-ja kattorakenteet</a></li>
+          <li><a href="#">Tietoa meistä</a></li>
+          <li><a href="#">Ruukki LowCarbon</a></li>
+        </ul>
+        <div class="logo-small" aria-label="Ruukki">
+          <img src="images/logo-red.png" alt="Ruukki logo">
+        </div>
+      </div>
+    </div>
+    <div class="bar bar--white">
+      <div class="container bar-inner">
+        <ul class="nav main-nav">
+          <li><a href="#">Katon hankinta</a></li>
+          <li><a href="#">Kattoremontti</a></li>
+          <li><a href="#">Tuotteet</a></li>
+          <li><a href="#">Inspiroi</a></li>
+          <li><a href="#">Tuki ja ohjeet</a></li>
+          <li><a class="active" href="#">Ota yhteyttä</a></li>
+          <li><a href="#">Yritysasiakkaille</a></li>
+        </ul>
+        <div class="logo-main">
+          <img src="images/logo-red.png" alt="Ruukki logo">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="images/katon-hinta-arvio-minuutissa21bfc0d87f3e40c6a88806f7ac265b4b.tmb-1920v.jpg" alt="Katon hinta-arvio">
+    </section>
+
+    <section class="section">
+      <div class="container intro">
+        <h1>Katon hinta-arvio minuutissa</h1>
+        <p>Valitsemalla Ruukin katon varmistat kotisi arvon säilymisen. Saat takuun koko kattopaketille ainoastaan Ruukilta, jopa 50 vuodeksi. Hinta-arviolaskurillamme saat arvion kattopakettisi hinnasta ilman asennusta sähköpostiisi vain muutamassa minuutissa. Olemme sinuun yhteydessä puhelimitse tarkempaa tarjousta varten. Mikäli haluat tarjouksen katostasi asennettuna, voit pyytää sen <a href="#">tästä.</a></p>
+      </div>
+    </section>
+
+    <section class="calc">
+      <div class="container">
+        <div class="placeholder-block">
+          <div id="voiceflow-embed" ></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-columns">
+          <div>
+            <h3>Miksi Ruukin katto</h3>
+            <ul>
+              <li><a href="#">Tietoa katoista</a></li>
+              <li><a href="#">Omakotitalon kattoremontti</a></li>
+              <li><a href="#">Katon takuulla on väliä - laatutakuu</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tuotteet</h3>
+            <ul>
+              <li><a href="#">Kattomallisto</a></li>
+              <li><a href="#">Sadevesijärjestelmät</a></li>
+              <li><a href="#">Kattoturvatuotteet</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tuki ja ohjeet</h3>
+            <ul>
+              <li><a href="#">Usein kysytyt kysymykset</a></li>
+              <li><a href="#">Esitteet ja asennusohjeet</a></li>
+              <li><a href="#">Kattohoidot</a></li>
+              <li><a href="#">Katon rekisteröinti</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ota yhteyttä</h3>
+            <ul>
+              <li><a href="#">Pyydä tarjous</a></li>
+              <li><a href="#">Kattoremontti asennettuna</a></li>
+              <li><a href="#">Etsi jälleenmyyjä</a></li>
+              <li><a href="#">Ruukin puhelinvalinta</a></li>
+            </ul>
+          </div>
+          <div>
+            <button class="cta">Valitse maasivu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container meta">
+        <div>© 2026 Rautaruukki Corporation. All Rights Reserved.</div>
+        <div>Panuntie 11, 00620 Helsinki, Finland<br>Tel: +358 (0) 20 59 59 150</div>
+        <div class="links">
+          <a href="#">Tietosuojaseloste</a> •
+          <a href="#">Evästeselosteet</a> •
+          <a href="#">Imprint</a> •
+          <a href="#">Käyttöehdot</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="text/javascript">
+    (function(d, t) {
+      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      v.onload = function() {
+        window.voiceflow.chat.load({
+          verify: { projectID: '697dc631e415b724171e8b34' },
+          url: 'https://general-runtime.voiceflow.com',
+          versionID: 'production',
+          voice: {
+            url: 'https://runtime-api.voiceflow.com'
+          },
+          assistant: {
+            stylesheet: 'data:text/css;base64,LnZmcmMtY2hhdC1kaWFsb2dfX2NvbnRhaW5lciB7IG1heC1oZWlnaHQ6IDUwdmggIWltcG9ydGFudDsgfQ=='
+          },
+          render: {
+            mode: 'embedded',
+            target: document.getElementById('voiceflow-embed')
+          }
+        });
+      };
+      v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
+      v.type = 'text/javascript';
+      s.parentNode.insertBefore(v, s);
+    })(document, 'script');
+  </script>
+</body>
+</html>
