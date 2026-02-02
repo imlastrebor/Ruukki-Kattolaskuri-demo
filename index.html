@@ -96,9 +96,7 @@
 
     /* Placeholder area */
     .calc {
-      background: var(--section-grey);
       padding: 50px 0 40px;
-      margin-top: 32px;
     }
     .progress {
       display: flex;
@@ -123,9 +121,6 @@
     .placeholder-block {
       margin: 0 auto 40px;
       max-width: 760px;
-    }
-    .vfrc-chat-dialog__container{
-      max-height: 50vh;
     }
     .placeholder-block .chip {
       display: inline-flex;
@@ -194,10 +189,7 @@
       .placeholder-block { width: calc(100% - 32px); }
     }
 
-    /* Voiceflow embed override */
-    .vfrc-chat-dialog__container {
-      max-height: 50vh !important;
-    }
+    /* Voiceflow embed override styles moved to css/voiceflow-widget.css */
   </style>
 </head>
 <body>
@@ -324,7 +316,7 @@
             url: 'https://runtime-api.voiceflow.com'
           },
           assistant: {
-            stylesheet: 'data:text/css;base64,LnZmcmMtY2hhdC1kaWFsb2dfX2NvbnRhaW5lciB7IG1heC1oZWlnaHQ6IDUwdmggIWltcG9ydGFudDsgfQ=='
+            stylesheet: new URL('css/voiceflow-widget.css', window.location.href).href
           },
           render: {
             mode: 'embedded',

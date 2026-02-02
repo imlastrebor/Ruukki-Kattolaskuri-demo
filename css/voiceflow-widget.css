@@ -1,0 +1,37 @@
+.vfrc-chat-dialog__container {
+  /* Limit popover height on large screens */
+  max-height: 50vh !important;
+}
+
+.vfrc-chat {
+  /* Keep square edges to align with site look */
+  border-radius: 0 !important;
+      box-shadow: none !important;
+}
+
+.vfrc-footer__content {
+background: none !important;
+}
+
+.vfrc-message {
+  border-radius: 1px !important;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.07) !important;
+  background-color: #fff !important;
+  border: 1px solid #f1f1f1 !important;
+}
+
+.vfrc-user-response > div {
+  border-radius: 1px !important;
+}
+
+.vfrc-header{
+  background-color: transparent !important;
+}
+.vfrc-header--title,
+.vfrc-header--actions svg {
+  color: #333 !important;
+}
+.vfrc-header--actions > button{
+  background-color: #fdfdfd !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
